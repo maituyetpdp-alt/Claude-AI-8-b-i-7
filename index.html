@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài 7: Để số liệu biết nói</title>
+<meta name="claude:search" content="Trang tự học tương tác Tin học 8, Bài 7 trình bày dữ liệu bằng biểu đồ. Học sinh thử các hình vẽ từ số liệu rác tái chế, giải thích lựa chọn và tự rút ra quy tắc chọn biểu đồ.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef5f1;--card:#fff;--ink:#12352c;--mut:#4d6a61;--line:#c9ddd4;--go:#0f7a5a;--goink:#fff;--a:#2b6fd6;--b:#f0b400;--c:#7b8794;--d:#d9534f;--e:#2f9e73}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f201b;--card:#172e27;--ink:#e6f4ee;--mut:#a3c0b5;--line:#2e4d43;--go:#5fd3a8;--goink:#08261c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f201b;--card:#172e27;--ink:#e6f4ee;--mut:#a3c0b5;--line:#2e4d43;--go:#5fd3a8;--goink:#08261c}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 56px}
+h1,h2{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.25;margin:0 0 8px}
+h1{font-size:2.3rem}h2{font-size:1.45rem}
+.bins{display:flex;gap:6px;margin:16px 0}.bins span{flex:1;height:10px;border-radius:9px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+nav span{padding:4px 12px;border-radius:20px;border:2px solid var(--line);font-size:.85rem;color:var(--mut)}
+nav span.on{border-color:var(--go);color:var(--ink);font-weight:600}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:right}
+td,th{padding:6px 10px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+.shapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+button{font:600 1rem "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
+.shape{background:none;border:2px solid var(--line);border-radius:14px;padding:8px;color:var(--ink)}
+.shape[aria-pressed=true]{border-color:var(--go);background:var(--bg)}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--ink);font-size:11px}
+.go{background:var(--go);color:var(--goink);border:0;border-radius:12px;padding:11px 20px;margin-top:10px}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:9px}
+.say{border-left:5px solid var(--b);background:var(--bg);padding:10px 14px;border-radius:8px;margin-top:14px}
+label{display:block;margin:12px 0 4px;font-weight:600}
+header{background:#17594a;color:#fff;border:8px solid #b9844f;border-radius:16px;padding:18px}
+.co{display:flex;gap:12px;align-items:flex-start;margin:14px 0}
+.face{flex:none;width:64px;height:64px;border-radius:50%;background:#ffc94a;font-size:40px;display:grid;place-items:center}
+.co p{margin:0;background:var(--card);border:2px solid var(--b);border-radius:4px 18px 18px 18px;padding:10px 14px}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Để số liệu biết nói</h1>
+<div>Tin học 8, Bài 7: Trình bày dữ liệu bằng biểu đồ</div></header>
+<div class="co"><span class="face" aria-hidden="true">👩‍🏫</span><p><b>Cô Hiệu trưởng</b><br><span id="co" aria-live="polite"></span></p></div>
+<div class="bins"><span style="background:var(--a)"></span><span style="background:var(--b)"></span><span style="background:var(--c)"></span></div>
+<nav id="nav"></nav>
+<section id="s" aria-live="polite"></section>
+</main>
+<script>
+const Y=[2021,2022,2023,2024,2025],T=[560,640,750,850,1000],K=['Giấy','Nhựa','Kim loại'],V=[500,390,110];
+const C=['var(--a)','var(--b)','var(--c)','var(--d)','var(--e)'];
+function draw(type,l,v){
+let o='',m=Math.max(...v);
+if(type=='pie'){let s=v.reduce((a,b)=>a+b),a=0;
+v.forEach((x,i)=>{const p=t=>[75+60*Math.sin(t*6.2832),75-60*Math.cos(t*6.2832)],f=x/s,[x1,y1]=p(a),[x2,y2]=p(a+f);
+o+=`<path d="M75 75L${x1} ${y1}A60 60 0 ${f>.5?1:0} 1 ${x2} ${y2}Z" style="fill:${C[i]}"/><rect x="148" y="${25+i*20}" width="10" height="10" style="fill:${C[i]}"/><text x="163" y="${34+i*20}">${l[i]} ${Math.round(f*100)}%</text>`;a+=f});}
+else{const w=220/v.length,pt=v.map((x,i)=>[10+w*i+w/2,125-x/m*100]);
+if(type=='line')o+=`<polyline points="${pt.join(' ')}" style="fill:none;stroke:var(--e);stroke-width:3"/>`;
+pt.forEach(([x,y],i)=>{o+=type=='col'?`<rect x="${x-w*.3}" y="${y}" width="${w*.6}" height="${125-y}" style="fill:${C[i]}"/>`:`<circle cx="${x}" cy="${y}" r="4" style="fill:var(--e)"/>`;
+o+=`<text x="${x}" y="${y-7}" text-anchor="middle">${v[i]}</text><text x="${x}" y="142" text-anchor="middle">${l[i]}</text>`});}
+return `<svg viewBox="0 0 240 150" aria-hidden="true">${o}</svg>`}
+
+const Q=[
+{tab:'Theo thời gian',who:'Cô Hiệu trưởng hỏi',q:'“Mấy năm nay phong trào tái chế đi lên hay đi xuống?”',l:Y,v:T,order:['pie','col','line'],best:'line',
+think:'Cô quan tâm một thời điểm hay cả quá trình? Em cần những số nào trong bảng?',
+fb:{pie:'Nhìn hình tròn, em có biết năm nào đến trước, năm nào đến sau, và thay đổi ra sao không?',col:'Hình này cũng cho thấy cao thấp. Nhưng có hình nào dẫn mắt em đi liền mạch từ năm này sang năm kế tiếp rõ hơn không?',line:'Em đã tìm được hình giúp mắt lần theo sự thay đổi. Hãy để ý đường đi lên hay đi xuống.'}},
+{tab:'Hơn kém',who:'Cô Tổng phụ trách hỏi',q:'“Năm 2025, loại rác nào nhiều nhất, loại nào ít nhất?”',l:K,v:V,order:['line','pie','col'],best:'col',
+think:'Giấy, nhựa, kim loại có thứ tự trước sau như các năm không? Cô muốn đặt chúng cạnh nhau để làm gì?',
+fb:{line:'Đường nối từ Giấy sang Nhựa có nghĩa là gì? Giấy có “biến thành” nhựa theo thời gian không?',pie:'Em thấy được phần to, phần nhỏ. Nhưng nếu hai loại gần bằng nhau, mắt em so góc hay so chiều cao dễ hơn?',col:'Đặt các hạng mục cạnh nhau, chung một đáy, em so được hơn kém ngay.'}},
+{tab:'Phần trong tổng',who:'Bạn lớp trưởng hỏi',q:'“Trong toàn bộ rác tái chế năm 2025, nhựa chiếm phần lớn hay nhỏ?”',l:K,v:V,order:['col','line','pie'],best:'pie',
+think:'Lần này bạn so nhựa với từng loại khác, hay với cả 1000 kg?',
+fb:{col:'Em so được nhựa với giấy. Nhưng “cả 1000 kg” nằm ở đâu trong hình?',line:'Đường này đang nối ba loại rác. Nó có cho em thấy “toàn bộ” không?',pie:'Cả hình là toàn bộ, mỗi miếng là một phần. Em thử đối chiếu miếng nhựa với nửa hình tròn xem.'}}];
+const P=['Xem sự thay đổi theo thời gian','So sánh hơn kém giữa các hạng mục','Xem mỗi phần chiếm bao nhiêu trong tổng thể'];
+const names={line:'Biểu đồ đường gấp khúc (Line)',col:'Biểu đồ cột (Column)',pie:'Biểu đồ hình tròn (Pie)'};
+let step=0;const why=[];
+const s=document.getElementById('s'),$=i=>document.getElementById(i);
+function go(n){step=n;
+$('co').textContent=['Chào em! Cô cần một nhà phân tích dữ liệu nhí giúp trường mình. Em sẵn sàng chưa?','Việc đầu tiên là của cô đấy. Em cứ bình tĩnh nghĩ xem cô thật sự muốn biết điều gì.','Tốt lắm! Cùng một trường, nhưng câu hỏi đã khác. Em đọc kỹ lời cô Tổng phụ trách nhé.','Em đang tiến bộ rồi. Câu hỏi này lại khác hai câu trước ở chỗ nào?','Bây giờ em hãy tự nói ra bí kíp của mình. Cô tin em làm được!'][n];
+$('nav').innerHTML=['Số liệu',...Q.map(q=>q.tab),'Quy tắc của em'].map((t,i)=>`<span class="${i==n?'on':''}">${t}</span>`).join('');
+if(n==0)intro();else if(n<4)mission(n-1);else rules();
+}
+function next(t){const b=document.createElement('button');b.className='go';b.textContent=t;b.onclick=()=>{go(step+1);scrollTo(0,0)};s.append(b)}
+function intro(){
+s.innerHTML=`<h2>Trường THCS Kim Long gom được gì sau 5 năm?</h2><p>Số liệu giả định, đơn vị kg. Đọc bảng trong 30 giây, em thấy điều gì đáng chú ý?</p><div class="scroll"><table><tr><th>Năm</th><th>Giấy</th><th>Nhựa</th><th>Kim loại</th><th>Tổng</th></tr>${[[320,180,60],[350,220,70],[410,260,80],[430,330,90],V].map((r,i)=>`<tr><td>${Y[i]}</td>${r.map(x=>`<td>${x}</td>`).join('')}<td><b>${T[i]}</b></td></tr>`).join('')}</table></div>`;
+next('Nhận nhiệm vụ đầu tiên')}
+function mission(i){const q=Q[i];let pick;
+s.innerHTML=`<div>${q.who}</div><h2>${q.q}</h2><p>${q.think}</p><p>Ba hình dưới đây vẽ cùng một số liệu. Hình nào trả lời câu hỏi rõ nhất?</p><div class="shapes">${q.order.map((t,j)=>`<button class="shape" aria-pressed="false" data-t="${t}">Hình ${'ABC'[j]}${draw(t,q.l,q.v)}</button>`).join('')}</div><label for="w">Vì sao em chọn hình đó?</label><textarea id="w" rows="2"></textarea><button class="go" id="ok">Kiểm tra suy nghĩ</button><div id="f"></div>`;
+const bs=s.querySelectorAll('.shape');
+bs.forEach(b=>b.onclick=()=>{pick=b.dataset.t;bs.forEach(x=>x.setAttribute('aria-pressed',x==b))});
+$('ok').onclick=()=>{const w=$('w').value.trim(),f=$('f');
+if(!pick||w.length<10){f.innerHTML='<div class="say">Em hãy chọn một hình và viết lý do thành một câu ngắn nhé.</div>';return}
+f.innerHTML=`<div class="say">${q.fb[pick]}${pick==q.best?'':' Em thử chọn lại nhé.'}</div>`;
+if(pick==q.best){why[i]=w;$('ok').hidden=true;bs.forEach(b=>b.disabled=true);$('w').readOnly=true;next('Đi tiếp')}}}
+function rules(){
+s.innerHTML=`<h2>Giờ đến lượt em đặt quy tắc</h2><p>Mỗi hình em vừa chọn phù hợp khi người xem muốn biết điều gì?</p>`+['col','pie','line'].map(t=>`<div style="max-width:260px">${draw(t,t=='line'?Y:K,t=='line'?T:V)}</div><label for="r${t}">Em dùng hình này khi muốn</label><select id="r${t}" data-t="${t}"><option value="">Chọn mục đích</option>${P.map((p,i)=>`<option value="${i}">${p}</option>`).join('')}</select>`).join('')+`<button class="go" id="ok">Chốt quy tắc</button><div id="f"></div>`;
+$('ok').onclick=()=>{const right={line:'0',col:'1',pie:'2'},bad=[...s.querySelectorAll('select')].filter(e=>e.value!==right[e.dataset.t]).length,f=$('f');
+if(bad){f.innerHTML=`<div class="say">Còn ${bad} quy tắc cần nghĩ lại. Cô Hiệu trưởng, cô Tổng phụ trách và bạn lớp trưởng đã chọn hình nào?</div>`;return}
+f.innerHTML=`<div class="say"><b>Em đã tự rút ra quy tắc. Đây là tên của chúng:</b><br>${['line','col','pie'].map((t,i)=>`${names[t]}: ${P[i].toLowerCase()}.`).join('<br>')}</div><p><b>Lý do em đã viết</b></p><div id="y"></div><p><b>Mang đến lớp:</b> muốn xem lượng <i>nhựa</i> thay đổi thế nào từ 2021 đến 2025, em chọn loại nào? Vì sao?</p>`;
+why.forEach((w,i)=>{const p=document.createElement('p');p.textContent=Q[i].tab+': '+w;$('y').append(p)})}}
+go(0);
+</script>
+</body>
+</html>
